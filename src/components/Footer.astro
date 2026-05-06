@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img class="footer-logo" src={site.images.logo} alt={`${site.brand} logo`} loading="lazy" width="90" />
+      <p>{site.tagline} for faith-based and mission-driven organizations.</p>
+      <p class="small">Copyright 2026 | Digital Presence by DonOra Global<br />All Rights Reserved.</p>
+    </div>
+    <div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        <a href="/schedule/">Schedule</a>
+      </nav>
+      <p class="small" style="margin-top: 1rem;">
+        <a href={`mailto:${site.email}`}>{site.email}</a> · {site.location}
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTA from "../components/CTA.astro";
+import { site } from "../data/site";
+
+const service = site.services[1];
+---
+
+<BaseLayout
+  title="Transformational Leadership Development | Dr. Samuel Green, Jr."
+  description="Leadership consulting, culture assessment, vision development, coaching, and transformational design for faith-based organizations."
+  canonicalPath="/transformational-leadership/"
+  image={service.image}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <p class="eyebrow">{service.eyebrow}</p>
+        <h1>Leadership consulting for faith-based organizations.</h1>
+        <p class="lede">{service.summary}</p>
+      </div>
+      <figure class="media-frame">
+        <img src={service.image} alt="Dr. Samuel Green, Jr. teaching during a leadership session" width="1600" height="1067" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="leadership-title">
+    <div class="container detail-layout">
+      <div class="content-stack">
+        <p class="eyebrow">Transformational design and empowered leadership</p>
+        <h2 id="leadership-title">Create the organization you are dreaming toward.</h2>
+        <p>
+          Effective change requires an honest understanding of what is unhealthy, what systems are needed, and how leaders can promote positive transformation with courage and clarity.
+        </p>
+        <p>
+          Dr. Green helps organizations explore culture, vision, mindset, and the practical tools that allow transformation to become more than an idea.
+        </p>
+        <ul class="plain-list">
+          {service.outcomes.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <aside class="contact-card">
+        <h3>Customized for your organization</h3>
+        <p>Leadership coaching, training, planning, and facilitation can be shaped around your people, timeline, and mission.</p>
+        <a class="button secondary" href="/schedule/">Schedule a consultation</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="leadership-image-title">
+    <div class="container split">
+      <div class="content-stack">
+        <p class="eyebrow">Healthy change</p>
+        <h2 id="leadership-image-title">Build systems that support the transformation you want.</h2>
+        <p class="lede">
+          Leadership development is strongest when it connects vision to practice, reflection to action, and people to a shared sense of possibility.
+        </p>
+      </div>
+      <div class="media-frame">
+        <img src={site.images.leadershipSecondary} alt="The word wisdom arranged as a visual detail" loading="lazy" width="1800" height="1200" />
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

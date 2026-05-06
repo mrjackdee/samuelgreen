@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTA from "../components/CTA.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Writing Archive | Dr. Samuel Green, Jr."
+  description="Reflections from Dr. Samuel Green, Jr. on purpose, faith, growth, leadership, prayer, and community transformation."
+  canonicalPath="/blog/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Writing archive</p>
+      <h1>Reflections on purpose, faith, growth, and transformation.</h1>
+      <p class="lede">
+        This archive preserves selected writing from the previous site while keeping the new site focused on Dr. Green’s current consulting, facilitation, and event design work.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="archive-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Selected posts</p>
+        <h2 id="archive-title">A curated legacy archive.</h2>
+      </div>
+      <div class="blog-grid">
+        {site.blog.map((post) => (
+          <article class="blog-card">
+            <a class="blog-card-media" href={post.url} aria-label={`Read ${post.title}`}>
+              <img src={post.image} alt="" loading="lazy" width="900" height="675" />
+            </a>
+            <div class="blog-card-content">
+              <p class="eyebrow">{post.date}</p>
+              <h3><a href={post.url}>{post.title}</a></h3>
+              <p>{post.excerpt}</p>
+              <a class="text-link" href={post.url}>Read preserved summary</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Need Dr. Green to speak or facilitate?" text="Reach out with the audience, event, or leadership challenge you are designing around." />
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTA from "../components/CTA.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="About Dr. Samuel Green, Jr. | Facilitator, Coach & Strategist"
+  description="Meet Dr. Samuel Green, Jr., a Columbia, South Carolina facilitator, coach, strategist, faith-based event designer, and leadership development partner."
+  canonicalPath="/about/"
+  image={site.images.about}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <p class="eyebrow">About Dr. Green</p>
+        <h1>{site.about.title}</h1>
+        <p class="lede">Based in {site.location}, Dr. Green designs experiences that help people and organizations move with purpose.</p>
+      </div>
+      <figure class="media-frame">
+        <img src={site.images.about} alt="Dr. Samuel Green, Jr. speaking during a facilitated session" width="900" height="1200" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="container detail-layout">
+      <div class="content-stack">
+        <p class="eyebrow">Story</p>
+        <h2 id="story-title">Faith-rooted, people-centered, and built for transformation.</h2>
+        {site.about.body.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <aside class="contact-card">
+        <p class="eyebrow">Guiding belief</p>
+        <h3>Plan again. Keep moving.</h3>
+        <p>{site.about.belief}</p>
+        <a class="button secondary" href="/contact/">Let’s talk</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="eyebrow">Values</p>
+        <h2 id="values-title">What the work is designed to protect.</h2>
+      </div>
+      <div class="process-grid">
+        <article class="process-step"><span>1</span><h3>Faith</h3><p>Work that honors spiritual conviction, discernment, and the calling of people and organizations.</p></article>
+        <article class="process-step"><span>2</span><h3>Clarity</h3><p>Facilitation and planning that make the next step easier to see and easier to share.</p></article>
+        <article class="process-step"><span>3</span><h3>Courage</h3><p>Leadership development that helps people move through obstacles instead of around purpose.</p></article>
+        <article class="process-step"><span>4</span><h3>Action</h3><p>Plans, tools, and experiences built to move beyond inspiration into implementation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

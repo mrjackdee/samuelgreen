@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CTA from "../../components/CTA.astro";
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return site.blog.map((post) => ({
+    params: { slug: post.url.replace(/^\/blog\//, "").replace(/\/$/, "") },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<BaseLayout
+  title={`${post.title} | Dr. Samuel Green, Jr.`}
+  description={post.excerpt}
+  canonicalPath={post.url}
+  image={post.image}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <p class="eyebrow">{post.date}</p>
+        <h1>{post.title}</h1>
+        <p class="lede">{post.excerpt}</p>
+      </div>
+      <figure class="media-frame">
+        <img src={post.image} alt="" width="1200" height="900" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="archive-note-title">
+    <div class="container detail-layout">
+      <div class="content-stack">
+        <p class="eyebrow">Legacy archive</p>
+        <h2 id="archive-note-title">This post was preserved from the previous site archive.</h2>
+        <p>
+          The previous website included a larger long-form blog archive. This rebuilt site preserves selected titles, dates, images, and summaries while keeping the current website focused on Dr. Green’s consulting, event design, and leadership development work.
+        </p>
+        <p>
+          This summary keeps the original topic discoverable and gives visitors a clear path back into Dr. Green’s current services.
+        </p>
+      </div>
+      <aside class="contact-card">
+        <h3>Explore current work</h3>
+        <p>Dr. Green’s active services include event design, facilitation, strategic planning, and transformational leadership development.</p>
+        <a class="button secondary" href="/services/">View services</a>
+      </aside>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

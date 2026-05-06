@@ -1,0 +1,207 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTA from "../components/CTA.astro";
+import ImpactPlanner from "../components/ImpactPlanner.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={site.seo.homeTitle} description={site.seo.description} canonicalPath="/">
+  <section class="hero cinematic" style={`--hero-image: url('${site.images.hero}')`}>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">{site.tagline} · PhD-informed</p>
+        <h1>
+          <span class="hero-line">Designing transformation</span>
+          <span class="hero-line">for rooms,</span>
+          <span class="hero-line">leaders,</span>
+          <span class="hero-line">and futures.</span>
+        </h1>
+        <p class="lede">{site.home.intro}</p>
+        <div class="hero-actions">
+          <a class="button" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Schedule a Discovery Call</a>
+          <a class="button secondary" href="/services/">Explore Services</a>
+        </div>
+        <div class="hero-ticker" aria-label="Service specialties">
+          <span>Event design</span>
+          <span>Leadership development</span>
+          <span>Strategic facilitation</span>
+          <span>Faith-rooted transformation</span>
+        </div>
+      </div>
+      <aside class="hero-panel live-panel tilt-card" aria-label="Core focus areas">
+        <div class="panel-topline">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Transformation console</span>
+        </div>
+        <p>{site.home.proof}</p>
+        <div class="signal-stack">
+          {site.home.priorities.map((item, index) => (
+            <div class="signal-row">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <strong>{item}</strong>
+            </div>
+          ))}
+        </div>
+      </aside>
+    </div>
+    <div class="container hero-proof-strip" aria-label="Impact highlights">
+      {site.home.metrics.map((metric) => (
+        <div>
+          <strong>{metric.value}</strong>
+          <span>{metric.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section editorial-intro" aria-labelledby="welcome-title">
+    <div class="container intro-grid">
+      <div class="content-stack">
+        <p class="eyebrow">Welcome</p>
+        <h2 id="welcome-title">Where dreams become reality through research-backed, spirit-attentive design.</h2>
+        <p class="lede">
+          Dr. Green helps leaders create experiences that serve people, honor mission, and move a clear vision from conversation into practice.
+        </p>
+        <p>
+          The work is practical and purpose-centered: event design, leadership development, facilitation, training, and strategic planning for organizations that care about transformation.
+        </p>
+        <div>
+          <a class="text-link" href="/about/">Learn more about Dr. Green</a>
+        </div>
+      </div>
+      <figure class="media-frame portrait-frame tilt-card">
+        <img src={site.images.headshot} alt="Dr. Samuel Green, Jr. smiling in a blue suit jacket" loading="lazy" width="900" height="900" />
+        <figcaption>PhD · facilitator · coach · strategist</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section surface dimensional" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">Support for gatherings, leaders, and mission-critical decisions.</h2>
+        <p class="lede">Choose the path that matches the moment your organization is facing.</p>
+      </div>
+      <div class="services-grid interactive-grid">
+        {site.services.map((service) => (
+          <article class="service-card tilt-card">
+            <img src={service.image} alt="" loading="lazy" width="900" height="675" />
+            <div class="service-card-content">
+              <p class="eyebrow">{service.eyebrow}</p>
+              <h3>{service.title}</h3>
+              <p>{service.summary}</p>
+              <a class="text-link" href={service.href}>Learn more</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ImpactPlanner />
+
+  <section class="section proof-section" aria-labelledby="proof-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Trust signals</p>
+        <h2 id="proof-title">Doctoral rigor, pastoral care, and practical delivery in the same room.</h2>
+        <p class="lede">
+          The work is designed for leaders who need more than inspiration. They need a thoughtful path people can understand, trust, and execute.
+        </p>
+      </div>
+      <div class="proof-grid">
+        {site.credentials.map((item) => (
+          <article class="proof-card">
+            <span aria-hidden="true"></span>
+            <p>{item}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="engagements-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Featured engagements</p>
+        <h2 id="engagements-title">Built for the moments where people need clarity and movement.</h2>
+      </div>
+      <div class="engagement-grid">
+        {site.engagements.map((engagement, index) => (
+          <article class="engagement-card">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{engagement.title}</h3>
+            <p>{engagement.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section feature-band kinetic-band" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Approach</p>
+        <h2 id="approach-title">Transformation is in the details.</h2>
+        <p class="lede">
+          Dr. Green’s process gives leaders a thoughtful structure for moving from a dream, challenge, or event idea into a shared plan people can trust.
+        </p>
+      </div>
+      <div class="process-grid">
+        {site.process.map((step, index) => (
+          <article class="process-step">
+            <span>{index + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="stats" aria-label="Service highlights">
+        {site.home.metrics.map((metric) => (
+          <div class="stat"><strong>{metric.value}</strong><span>{metric.label}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section testimonial-section" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="section-heading center">
+        <p class="eyebrow">Client experience</p>
+        <h2 id="testimonials-title">What the room should feel after the work begins.</h2>
+      </div>
+      <div class="testimonial-grid">
+        {site.testimonials.map((testimonial) => (
+          <figure class="testimonial-card">
+            <blockquote>{testimonial.quote}</blockquote>
+            <figcaption>{testimonial.author}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="center-action">
+        <a class="button" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Start the Conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="writing-title">
+    <div class="container split">
+      <div class="media-frame immersive-media">
+        <img src={site.images.tech} alt="Dr. Samuel Green, Jr. presenting at a conference technology booth" loading="lazy" width="1600" height="1200" />
+      </div>
+      <div class="content-stack">
+        <p class="eyebrow">Writing & reflection</p>
+        <h2 id="writing-title">Faith, resilience, purpose, and the work of moving forward.</h2>
+        <p class="lede">
+          The writing archive preserves Dr. Green’s reflections on leadership, purpose, prayer, growth, and community transformation.
+        </p>
+        <div>
+          <a class="button secondary" href="/blog/">Read the archive</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

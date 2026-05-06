@@ -1,0 +1,160 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="section planner-section" aria-labelledby="planner-title">
+  <div class="container planner-grid">
+    <div class="section-heading">
+      <p class="eyebrow">Interactive strategy lab</p>
+      <h2 id="planner-title">Find the kind of transformation your moment is asking for.</h2>
+      <p class="lede">
+        Move the sliders and choose a focus. The planner gives visitors a fast, practical read on where to begin with Dr. Green.
+      </p>
+    </div>
+
+    <div class="planner-shell" data-planner>
+      <div class="planner-tabs" role="tablist" aria-label="Transformation focus">
+        {site.impactModes.map((mode, index) => (
+          <button
+            id={`planner-tab-${index}`}
+            class="planner-tab"
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls="planner-panel"
+            tabindex={index === 0 ? "0" : "-1"}
+            data-mode={index}
+          >
+            {mode.label}
+          </button>
+        ))}
+      </div>
+
+      <div
+        id="planner-panel"
+        class="planner-output"
+        role="tabpanel"
+        aria-labelledby="planner-tab-0"
+        aria-live="polite"
+      >
+        <p class="eyebrow" data-planner-metric>{site.impactModes[0].metric}</p>
+        <h3 data-planner-title>{site.impactModes[0].title}</h3>
+        <p data-planner-text>{site.impactModes[0].text}</p>
+      </div>
+
+      <div class="planner-controls" aria-label="Planning inputs">
+        <label>
+          <span>Urgency <output data-slider-value="urgency">3</output></span>
+          <input type="range" min="1" max="5" value="3" aria-valuetext="Urgency level 3 of 5" data-slider="urgency" />
+        </label>
+        <label>
+          <span>Complexity <output data-slider-value="complexity">4</output></span>
+          <input type="range" min="1" max="5" value="4" aria-valuetext="Complexity level 4 of 5" data-slider="complexity" />
+        </label>
+        <label>
+          <span>Team alignment <output data-slider-value="alignment">2</output></span>
+          <input type="range" min="1" max="5" value="2" aria-valuetext="Team alignment level 2 of 5" data-slider="alignment" />
+        </label>
+      </div>
+
+      <div class="planner-recommendation">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <p data-recommendation>Recommended starting point: a focused discovery call and a transformation map.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ modes: site.impactModes }}>
+  const planners = document.querySelectorAll("[data-planner]");
+
+  planners.forEach((planner) => {
+    const tabs = Array.from(planner.querySelectorAll("[data-mode]"));
+    const title = planner.querySelector("[data-planner-title]");
+    const text = planner.querySelector("[data-planner-text]");
+    const metric = planner.querySelector("[data-planner-metric]");
+    const panel = planner.querySelector("[role='tabpanel']");
+    const recommendation = planner.querySelector("[data-recommendation]");
+    const sliders = Array.from(planner.querySelectorAll("[data-slider]"));
+    const sliderValues = Array.from(planner.querySelectorAll("[data-slider-value]"));
+
+    let activeMode = 0;
+
+    const setActiveTab = (nextIndex, shouldFocus = false) => {
+      activeMode = nextIndex;
+      tabs.forEach((item, index) => {
+        const isActive = index === activeMode;
+        item.setAttribute("aria-selected", String(isActive));
+        item.setAttribute("tabindex", isActive ? "0" : "-1");
+      });
+
+      const activeTab = tabs[activeMode];
+      title.textContent = modes[activeMode].title;
+      text.textContent = modes[activeMode].text;
+      metric.textContent = modes[activeMode].metric;
+      panel.setAttribute("aria-labelledby", activeTab.id);
+
+      if (shouldFocus) activeTab.focus();
+
+      planner.classList.add("is-switching");
+      window.setTimeout(() => planner.classList.remove("is-switching"), 260);
+      updateRecommendation();
+    };
+
+    const updateRecommendation = () => {
+      const values = Object.fromEntries(sliders.map((slider) => [slider.dataset.slider, Number(slider.value)]));
+      const total = values.urgency + values.complexity + values.alignment;
+      const label = modes[activeMode].label.toLowerCase();
+
+      let message = `Recommended starting point: a ${label} strategy session with a clear transformation map.`;
+
+      if (total >= 12) {
+        message = `Recommended starting point: a rapid ${label} sprint with decision-makers in the room.`;
+      } else if (values.alignment <= 2) {
+        message = `Recommended starting point: a facilitated alignment session before building the full plan.`;
+      } else if (values.complexity >= 4) {
+        message = `Recommended starting point: a custom blueprint that connects vision, people, logistics, and execution.`;
+      }
+
+      recommendation.textContent = message;
+      recommendation.parentElement.classList.remove("is-updated");
+      window.requestAnimationFrame(() => recommendation.parentElement.classList.add("is-updated"));
+    };
+
+    const updateSliderValue = (slider) => {
+      const output = sliderValues.find((item) => item.dataset.sliderValue === slider.dataset.slider);
+      if (output) output.textContent = slider.value;
+      slider.setAttribute("aria-valuetext", `${slider.closest("label").querySelector("span").firstChild.textContent.trim()} level ${slider.value} of 5`);
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        setActiveTab(index);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        const keyMap = {
+          ArrowRight: (activeMode + 1) % tabs.length,
+          ArrowDown: (activeMode + 1) % tabs.length,
+          ArrowLeft: (activeMode - 1 + tabs.length) % tabs.length,
+          ArrowUp: (activeMode - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+
+        if (!(event.key in keyMap)) return;
+        event.preventDefault();
+        setActiveTab(keyMap[event.key], true);
+      });
+    });
+
+    sliders.forEach((slider) => {
+      slider.addEventListener("input", () => {
+        updateSliderValue(slider);
+        updateRecommendation();
+      });
+      updateSliderValue(slider);
+    });
+    updateRecommendation();
+  });
+</script>

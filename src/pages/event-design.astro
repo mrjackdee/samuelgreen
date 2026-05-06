@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTA from "../components/CTA.astro";
+import { site } from "../data/site";
+
+const service = site.services[0];
+---
+
+<BaseLayout
+  title="Event Design & Management | Dr. Samuel Green, Jr."
+  description="Faith-based event design, meeting planning, logistics, team planning, livestream support, and strategy for transformational conferences and gatherings."
+  canonicalPath="/event-design/"
+  image={service.image}
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <p class="eyebrow">{service.eyebrow}</p>
+        <h1>{service.title}</h1>
+        <p class="lede">{service.summary}</p>
+      </div>
+      <figure class="media-frame">
+        <img src={service.image} alt="Audience gathered for a transformational event" width="1800" height="1200" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="event-details-title">
+    <div class="container detail-layout">
+      <div class="content-stack">
+        <p class="eyebrow">Meeting planning for transformation</p>
+        <h2 id="event-details-title">Helping you build a successful and engaging event.</h2>
+        <p>
+          Mission-driven events, meetings, and conferences must be designed so the participant experience leads to transformation. Dr. Green pays close attention to the details so each moment is intentional.
+        </p>
+        <p>
+          Success can be measured through total profit, attendance, participant feedback, marketing reach, media coverage, and whether attendees are excited to return next year.
+        </p>
+        <ul class="plain-list">
+          {service.outcomes.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <aside class="contact-card">
+        <h3>Core support</h3>
+        <p>Event and meeting vision, logistics, team planning, onsite implementation, and livestreaming services.</p>
+        <a class="button secondary" href="/schedule/">Schedule a consultation</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section surface" aria-labelledby="packages-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Packages</p>
+        <h2 id="packages-title">Choose the level of support that fits your planning season.</h2>
+      </div>
+      <div class="package-grid">
+        {service.packages?.map((pkg) => (
+          <article class="package">
+            <h3>{pkg.name}</h3>
+            <p class="duration">{pkg.duration}</p>
+            <ul class="plain-list">
+              {pkg.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="container split">
+      <div class="media-frame">
+        <img src={site.images.eventSecondary} alt="People gathered in celebration during an event" loading="lazy" width="1800" height="1200" />
+      </div>
+      <div class="content-stack">
+        <p class="eyebrow">For churches, schools, nonprofits, and organizations</p>
+        <h2 id="gallery-title">Design the impression people carry home.</h2>
+        <p class="lede">
+          Dr. Green has worked with organizations across the United States to design events that lead to transformational experiences for attendees.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

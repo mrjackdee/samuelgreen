@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Contact Dr. Samuel Green, Jr. | Event Design & Leadership Consulting"
+  description="Contact Dr. Samuel Green, Jr. for faith-based event design, facilitation, leadership development, coaching, and strategic planning."
+  canonicalPath="/contact/"
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>Let’s talk about what you are building.</h1>
+        <p class="lede">
+          Share what you are planning, what feels unclear, and what kind of transformation you hope your people experience.
+        </p>
+      </div>
+      <figure class="media-frame">
+        <img src={site.images.headshot} alt="Portrait of Dr. Samuel Green, Jr." width="900" height="900" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div class="content-stack">
+        <p class="eyebrow">Dr. Samuel Green, Jr.</p>
+        <h2 id="contact-title">Facilitator, coach, and strategist in {site.location}.</h2>
+        <p>
+          Dr. Green works with churches, schools, nonprofits, faith-based organizations, and mission-driven teams on event design, meeting planning, transformational leadership development, coaching, and strategic facilitation.
+        </p>
+        <ul class="plain-list">
+          <li>Faith-based event design and meeting planning for transformation</li>
+          <li>Transformational design services and leadership coaching</li>
+          <li>Facilitation, workshops, and strategic planning conversations</li>
+        </ul>
+        <div class="contact-actions">
+          <a class="button" href={`mailto:${site.email}?subject=Project%20Inquiry%20for%20Dr.%20Samuel%20Green%20Jr.`}>Email Dr. Green</a>
+          <a class="button secondary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Schedule a Discovery Call</a>
+        </div>
+      </div>
+      <aside class="contact-card">
+        <h3>Contact details</h3>
+        <p><strong>Email</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><strong>Location</strong><br />{site.location}</p>
+        <p><strong>Social</strong><br /><a href={site.social.facebook}>Facebook</a> · <a href={site.social.pinterest}>Pinterest</a></p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

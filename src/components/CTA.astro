@@ -1,0 +1,24 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = "Ready to design the next step?",
+  text = "Start with a focused discovery call. Dr. Green will listen, clarify what you need, and recommend a thoughtful path forward."
+} = Astro.props;
+---
+
+<section class="section cta" aria-labelledby="cta-title">
+  <div class="container cta-inner">
+    <div>
+      <p class="eyebrow">Let’s connect</p>
+      <h2 id="cta-title">{title}</h2>
+      <p class="lede">{text}</p>
+    </div>
+    <a class="button" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Schedule a Discovery Call</a>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Schedule a Discovery Call | Dr. Samuel Green, Jr."
+  description="Schedule a discovery call with Dr. Samuel Green, Jr. to discuss event design, leadership consulting, facilitation, or strategic planning."
+  canonicalPath="/schedule/"
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <p class="eyebrow">Discovery call</p>
+        <h1>Start with a clear conversation.</h1>
+        <p class="lede">
+          Choose a time for a focused discovery call. Bring the kind of support you need, your timeline, and the transformation you want people to experience.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Open Booking Calendar</a>
+          <a class="button secondary" href="/services/">Review Services</a>
+        </div>
+      </div>
+      <figure class="media-frame">
+        <img src={site.images.leadership} alt="Dr. Samuel Green, Jr. facilitating in front of an audience" width="1600" height="1067" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section booking-section" aria-labelledby="booking-title">
+    <div class="container booking-grid">
+      <div class="booking-panel">
+        <p class="eyebrow">Live booking path</p>
+        <h2 id="booking-title">Reserve the conversation while the idea is fresh.</h2>
+        <p class="lede">
+          The calendar opens in a secure booking window so visitors can choose an available time without relying on a local email app.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Schedule Now</a>
+          <a class="button secondary" href={`mailto:${site.email}?subject=Discovery%20Call%20Request`}>Email Instead</a>
+        </div>
+      </div>
+      <aside class="booking-card" aria-label="Discovery call details">
+        <span class="booking-status">Booking calendar ready</span>
+        <h3>Discovery Call</h3>
+        <p>A short strategy conversation to clarify goals, fit, timing, and the best next step.</p>
+        <ul class="plain-list">
+          <li>Event design, leadership, or planning support</li>
+          <li>Mission, audience, and timeline review</li>
+          <li>Recommended pathway after the call</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="prepare-title">
+    <div class="container detail-layout">
+      <div class="content-stack">
+        <p class="eyebrow">How to prepare</p>
+        <h2 id="prepare-title">A few details help make the call useful.</h2>
+        <p>Before reaching out, gather whatever you know about your goals, audience, timeline, budget range, team capacity, and the transformation you hope to see.</p>
+      </div>
+      <aside class="contact-card">
+        <h3>Helpful notes to include</h3>
+        <ul class="plain-list">
+          <li>Organization name and location</li>
+          <li>Type of event, training, or planning support needed</li>
+          <li>Desired timeline</li>
+          <li>Best email and phone number</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
