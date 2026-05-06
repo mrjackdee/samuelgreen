@@ -3,6 +3,6 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://www.samuelgreenjr.com",
-  integrations: [sitemap()],
+  integrations: [sitemap({ dest: './' })],
   output: "static"
 });

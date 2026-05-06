@@ -6,7 +6,8 @@ import { site } from "../data/site";
 ---
 
 <BaseLayout title={site.seo.homeTitle} description={site.seo.description} canonicalPath="/">
-  <section class="hero cinematic" style={`--hero-image: url('${site.images.hero}')`}>
+  <section class="hero cinematic">
+    <div class="hero-background-image" style={`background-image: url('${site.images.hero}')`}></div>
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow reveal">{site.tagline} · PhD-informed</p>
@@ -18,7 +19,7 @@ import { site } from "../data/site";
         </h1>
         <p class="lede">{site.home.intro}</p>
         <div class="hero-actions">
-          <a class="button" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Schedule a Discovery Call</a>
+          <a class="button" href="/booking/">Schedule a Discovery Call</a>
           <a class="button secondary" href="/services/">Explore Services</a>
         </div>
         <div class="hero-ticker" aria-label="Service specialties">
@@ -180,7 +181,7 @@ import { site } from "../data/site";
         ))}
       </div>
       <div class="center-action">
-        <a class="button" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Start the Conversation</a>
+        <a class="button" href="/booking/">Start the Conversation</a>
       </div>
     </div>
   </section>

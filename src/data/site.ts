@@ -4,7 +4,7 @@ export const site = {
   tagline: "Transformation by Design",
   domain: "https://www.samuelgreenjr.com",
   email: "samuel@samuelgreenjr.com",
-  bookingUrl: "https://cal.com/samuelgreenjr/discovery-call",
+  bookingUrl: "/booking/",
   location: "Columbia, South Carolina",
   social: {
     facebook: "https://www.facebook.com/Samuel-Green-Jr-Coaching-and-Consulting-312801295837725/",
@@ -215,7 +215,7 @@ export const site = {
       image: "/images/optimized/smart-city.webp",
       excerpt:
         "A reflection on future-facing communities and the importance of including the voices of the people affected by change.",
-      url: "/blog/2023/8/3/j6gg7i31t9jww1aslbnxldmrfrlx6o/"
+      url: "/blog/smart-cities/"
     },
     {
       title: "Developing a Sense of Purpose",
@@ -223,7 +223,7 @@ export const site = {
       image: "/images/optimized/purpose-quote.webp",
       excerpt:
         "A personal reflection on effort, goals, and the deeper questions that shape purpose.",
-      url: "/blog/2016/5/24/developing-a-sense-of-purpose/"
+      url: "/blog/developing-a-sense-of-purpose/"
     },
     {
       title: "Growth Beyond \"Likes\"",
@@ -231,7 +231,7 @@ export const site = {
       image: "/images/optimized/growth-beyond-likes.webp",
       excerpt:
         "A meditation on success, friendship, and growth beyond external validation.",
-      url: "/blog/2016/1/28/growth-beyond-likes/"
+      url: "/blog/growth-beyond-likes/"
     },
     {
       title: "20 Scriptures to Motivate you to Pursue your Goals",
@@ -239,7 +239,7 @@ export const site = {
       image: "/images/optimized/scriptures-goals.webp",
       excerpt:
         "A faith-centered collection of scriptures for staying focused while pursuing goals.",
-      url: "/blog/2016/1/9/20-scriptures-to-motivate-you-to-pursue-your-goals/"
+      url: "/blog/20-scriptures-to-motivate-you-to-pursue-your-goals/"
     },
     {
       title: "Finding Joy: A Reflection and Prayer",
@@ -247,7 +247,7 @@ export const site = {
       image: "/images/optimized/joy-reflection.webp",
       excerpt:
         "A reflection on difficulty, obstacles, prayer, and the search for joy.",
-      url: "/blog/findingjoy/"
+      url: "/blog/finding-joy/"
     },
     {
       title: "A Prayer for Those in Search of Hope",
@@ -255,7 +255,7 @@ export const site = {
       image: "/images/optimized/hope-prayer.webp",
       excerpt:
         "A prayer for moments when fear, heaviness, and hard decisions make it difficult to see the light.",
-      url: "/blog/2015/12/2/prayerforhopeadvent/"
+      url: "/blog/a-prayer-for-those-in-search-of-hope/"
     },
     {
       title: "Saying Goodbye to \"Death by 30\"",
@@ -263,7 +263,7 @@ export const site = {
       image: "/images/optimized/gratitude-note.webp",
       excerpt:
         "A candid reflection on turning 30, inherited expectations, fear, joy, anxiety, and choosing a fuller story.",
-      url: "/blog/2016/1/19/saying-goodbye-to-death-by-30/"
+      url: "/blog/saying-goodbye-to-death-by-30/"
     },
     {
       title: "Keep Your Light Burning",
@@ -271,7 +271,7 @@ export const site = {
       image: "/images/optimized/guest-post.webp",
       excerpt:
         "A guest reflection by Fiona Kalu on faith, pressure, and continuing to believe through challenge.",
-      url: "/blog/2016/1/14/keep-your-light-burning/"
+      url: "/blog/keep-your-light-burning/"
     },
     {
       title: "Wrapped in the Unexpected",
@@ -287,7 +287,7 @@ export const site = {
       image: "/images/optimized/hope-prayer.webp",
       excerpt:
         "An Advent prayer for focus, peace, and courage in a chaotic world.",
-      url: "/blog/2015/12/9/adventpeaceprayer/"
+      url: "/blog/for-peace-in-our-world/"
     },
     {
       title: "4 Lessons Learned from my Morning Workout",
@@ -295,7 +295,7 @@ export const site = {
       image: "/images/optimized/samuel-headshot-blue.webp",
       excerpt:
         "A practical reflection on perseverance, learning, and the lessons hidden in daily discipline.",
-      url: "/blog/2015/10/22/workout-lessons/"
+      url: "/blog/4-lessons-learned-from-my-morning-workout/"
     }
   ],
   seo: {
